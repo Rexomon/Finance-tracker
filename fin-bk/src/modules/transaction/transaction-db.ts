@@ -97,7 +97,7 @@ export function listTransactionQuery({
     .from(transaction)
     .innerJoin(category, eq(transaction.category, category.id))
     .where(eq(category.userId, userId))
-    .orderBy(desc(transaction.date))
+    .orderBy(desc(transaction.date), desc(transaction.id))
     .limit(pageSize)
     .offset((page - 1) * pageSize);
 
@@ -211,7 +211,7 @@ export function getTransactionSummaryQuery({ userId }: TTransactionUserId) {
     .from(transaction)
     .innerJoin(category, eq(transaction.category, category.id))
     .where(eq(category.userId, userId))
-    .orderBy(desc(transaction.date))
+    .orderBy(desc(transaction.date), desc(transaction.id))
     .limit(10);
 
   const currentMonthBudgetsQuery = db
